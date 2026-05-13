@@ -1,0 +1,353 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教育行业数据治理与指标优化 | 作品详情 | Tyrik Chen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#111111',
+                        secondary: '#333333',
+                        accent: '#0066ff',
+                        light: '#f5f5f5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance { text-wrap: balance; }
+            .text-shadow { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+            .hover-scale { @apply hover:scale-105 transition-transform duration-300; }
+            .card-shadow { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+            .nav-shadow { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+        }
+    </style>
+    
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        .image-viewer {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-viewer.active { display: flex; }
+        .image-viewer img { max-width: 90%; max-height: 90%; object-fit: contain; }
+        .image-viewer-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            color: white; font-size: 30px;
+            cursor: pointer;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-primary font-sans">
+    <nav id="navbar" class="fixed top-0 left-0 w-full bg-white bg-opacity-95 nav-shadow py-4 z-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex justify-between items-center">
+                <a href="../index.html" class="text-2xl font-bold text-primary">Tyrik Chen</a>
+                <div class="hidden md:flex ml-auto space-x-8">
+                    <a href="../index.html" class="text-secondary hover:text-accent transition-colors">Home</a>
+                    <a href="../index.html#works" class="text-secondary hover:text-accent transition-colors">Works</a>
+                    <a href="../index.html#about" class="text-secondary hover:text-accent transition-colors">About</a>
+                    <a href="../index.html#contact" class="text-secondary hover:text-accent transition-colors">Contact</a>
+                </div>
+                <button id="menu-toggle" class="md:hidden ml-auto text-primary focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden bg-white hidden absolute top-full left-0 w-full border-t border-gray-100">
+            <div class="container mx-auto px-4 py-4">
+                <a href="../index.html" class="block py-2 text-secondary hover:text-accent">Home</a>
+                <a href="../index.html#works" class="block py-2 text-secondary hover:text-accent">Works</a>
+                <a href="../index.html#about" class="block py-2 text-secondary hover:text-accent">About</a>
+                <a href="../index.html#contact" class="block py-2 text-secondary hover:text-accent">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16 pb-16">
+        <section class="pt-16 pb-12 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4">教育行业数据治理与指标优化</h1>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-4 py-2 bg-gray-200 rounded-full text-sm">数据治理</span>
+                        <span class="px-4 py-2 bg-gray-200 rounded-full text-sm">指标体系</span>
+                        <span class="px-4 py-2 bg-gray-200 rounded-full text-sm">2025.09 - 2025.11</span>
+                    </div>
+                    <p class="text-gray-600 text-lg mb-8">
+                        主导数据看板迭代项目，完成超过5000条历史课程及学员数据的清洗与治理工作，完善核心指标体系，赋能课程定价与招录策略优化。
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="relative cursor-pointer hover:opacity-90 transition-opacity" onclick="openImageViewer('../项目图片/创建前端作品集网站 (5).png')">
+                        <img src="../项目图片/创建前端作品集网站 (5).png" alt="教育行业数据治理与指标优化" class="w-full h-auto rounded-lg">
+                        <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 hover:bg-opacity-20 transition-all duration-300">
+                            <span class="px-4 py-2 bg-white text-black text-sm font-medium rounded-md opacity-0 hover:opacity-100">
+                                <i class="fa fa-search-plus mr-2"></i>查看大图
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div class="fade-in">
+                            <h2 class="text-2xl font-bold mb-6">项目概述</h2>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                在乐学在线教育科技担任数据助理期间，主导数据治理与指标优化项目，提升数据质量和分析能力。
+                            </p>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                新增"新人/老人招生效能排名"、"特定课程转化漏斗"等3个分析维度，完善核心指标体系，直接赋能3项课程定价策略优化与新生招录策略精准落地。
+                            </p>
+                            <h3 class="text-xl font-semibold mb-4 mt-8">使用工具</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Excel</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Power Query</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">SQL</span>
+                                <span class="px-3 py-1 bg-gray-100 rounded-full text-sm">Tableau</span>
+                            </div>
+                        </div>
+                        
+                        <div class="fade-in">
+                            <h2 class="text-2xl font-bold mb-6">治理过程</h2>
+                            <div class="space-y-8">
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">数据评估</h3>
+                                    <p class="text-gray-600">
+                                        评估现有数据质量，识别数据问题和改进机会。
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">数据清洗</h3>
+                                    <p class="text-gray-600">
+                                        完成5000+条历史数据的清洗、去重、补缺工作。
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">指标体系优化</h3>
+                                    <p class="text-gray-600">
+                                        新增分析维度，完善核心指标体系，提升数据洞察能力。
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold mb-2">策略落地</h3>
+                                    <p class="text-gray-600">
+                                        将数据洞察转化为业务策略，支持课程定价与招录决策。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-12 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-2xl font-bold mb-8">项目成果</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-sm fade-in">
+                            <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa fa-database text-accent text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">数据质量提升</h3>
+                            <p class="text-gray-600">完成5000+条历史数据治理，数据准确率提升至98%以上。</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm fade-in" style="transition-delay: 0.2s;">
+                            <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa fa-bar-chart text-accent text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">指标体系完善</h3>
+                            <p class="text-gray-600">新增3个分析维度，支持更精细化的数据洞察和业务决策。</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-sm fade-in" style="transition-delay: 0.4s;">
+                            <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mb-4">
+                                <i class="fa fa-lightbulb-o text-accent text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">策略赋能</h3>
+                            <p class="text-gray-600">直接支撑3项课程定价策略优化与新生招录策略精准落地。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold mb-10 text-center">相关项目</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <div class="work-card bg-white rounded-lg overflow-hidden shadow-sm group fade-in">
+                        <img src="../项目图片/创建前端作品集网站 (2).png" alt="教育行业三级业绩数据面板" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-1">教育行业三级业绩数据面板</h3>
+                            <p class="text-gray-600 text-sm mb-3">主导设计并落地公司级三级业绩数据面板。</p>
+                            <a href="work2.html" class="text-accent text-sm font-medium hover:underline">View Project</a>
+                        </div>
+                    </div>
+                    <div class="work-card bg-white rounded-lg overflow-hidden shadow-sm group fade-in" style="transition-delay: 0.2s;">
+                        <img src="../项目图片/创建前端作品集网站 (3).png" alt="电商RFM用户价值分层分析" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-1">电商RFM用户价值分层分析</h3>
+                            <p class="text-gray-600 text-sm mb-3">基于RFM模型完成用户价值分层分析。</p>
+                            <a href="work3.html" class="text-accent text-sm font-medium hover:underline">View Project</a>
+                        </div>
+                    </div>
+                    <div class="work-card bg-white rounded-lg overflow-hidden shadow-sm group fade-in" style="transition-delay: 0.4s;">
+                        <img src="../项目图片/创建前端作品集网站 (6).png" alt="AI赋能数据分析效率提升" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="p-4">
+                            <h3 class="font-semibold mb-1">AI赋能数据分析效率提升</h3>
+                            <p class="text-gray-600 text-sm mb-3">创新性引入AI工具辅助数据分析全流程。</p>
+                            <a href="work6.html" class="text-accent text-sm font-medium hover:underline">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                    <a href="../index.html#works" class="inline-flex items-center px-8 py-3 bg-black text-white font-medium rounded-md hover:bg-gray-800 transition duration-300">
+                        Back to All Works
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 bg-black text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold">Tyrik Chen</h3>
+                    <p class="text-gray-400 mt-2">Data Analyst | 数据分析师</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-behance text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-dribbble text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>© 2025 Tyrik Chen. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="image-viewer" class="image-viewer">
+        <span class="image-viewer-close" onclick="closeImageViewer()">×</span>
+        <img id="viewer-image" src="" alt="Large image view">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuToggle.addEventListener('click', function() { mobileMenu.classList.toggle('hidden'); });
+            
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white', 'shadow-md');
+                    navbar.classList.remove('bg-opacity-95');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                    navbar.classList.add('bg-opacity-95');
+                }
+            });
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('active');
+                    }
+                });
+            };
+            fadeInOnScroll();
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            if (typeof gsap !== 'undefined') {
+                gsap.from('section:first-of-type h1', { opacity: 0, y: 50, duration: 1, delay: 0.2 });
+                gsap.from('section:first-of-type .flex', { opacity: 0, y: 30, duration: 1, delay: 0.5 });
+                gsap.from('section:first-of-type p', { opacity: 0, y: 20, duration: 1, delay: 0.8 });
+                gsap.from('section:nth-of-type(2) img', { opacity: 0, scale: 0.9, duration: 1, delay: 1 });
+            }
+        });
+        
+        function openImageViewer(imageUrl) {
+            const viewer = document.getElementById('image-viewer');
+            const viewerImage = document.getElementById('viewer-image');
+            viewerImage.src = imageUrl;
+            viewer.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeImageViewer() {
+            const viewer = document.getElementById('image-viewer');
+            viewer.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        document.getElementById('image-viewer').addEventListener('click', function(e) {
+            if (e.target === this) { closeImageViewer(); }
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { closeImageViewer(); }
+        });
+    </script>
+</body></html>
